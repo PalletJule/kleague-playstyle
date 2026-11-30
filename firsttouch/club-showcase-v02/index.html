@@ -638,23 +638,23 @@ html[data-theme=dark] .kprw span.st{background:rgba(255,190,60,.18);color:#ffc96
 .smd .smg b{display:block;font-size:11.5px;margin-top:4px}
 .smd .smg span{display:block;font-size:10px;opacity:.8;margin-top:2px}
 .smd p{font-size:11.5px;margin-top:10px;opacity:.92}
-/* ───── 11/29 밤: K리그 패스 마크 R·B·A·sP·P (브론즈·실버·골드·블루·백금) ───── */
+/* ───── K리그 패스 마크 R·B·A·sP·P (브론즈·실버·골드·블루·플랩 연두 — 11/30 프로를 플랩색으로) ───── */
 .kpm{--s:40px;display:inline-grid;place-items:center;width:var(--s);height:var(--s);border-radius:50%;flex:none;font-weight:900;font-size:calc(var(--s) * .42);letter-spacing:-.04em;line-height:1;vertical-align:middle;box-shadow:inset 0 0 0 calc(var(--s) * .07) rgba(255,255,255,.55),0 2px 6px rgba(0,0,0,.18);font-family:inherit}
 .kpm.bronze{background:radial-gradient(circle at 30% 25%,#f3c79a,#b9763f 55%,#7d4520);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
 .kpm.silver{background:radial-gradient(circle at 30% 25%,#ffffff,#c8d0da 55%,#8c96a3);color:#2c3440}
 .kpm.gold{background:radial-gradient(circle at 30% 25%,#fff3b0,#f0c445 55%,#b38412);color:#4a3600}
 .kpm.blue{background:radial-gradient(circle at 30% 25%,#a9d6ff,#2f7ff0 55%,#173f9e);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
-.kpm.plat{background:radial-gradient(circle at 30% 25%,#ffffff,#e4ecff 30%,#a9b9ea 62%,#6f80c9);color:#1f2a66;box-shadow:inset 0 0 0 calc(var(--s) * .07) rgba(255,255,255,.75),0 0 0 1.5px #b9c6f2,0 2px 8px rgba(80,100,190,.35)}
+.kpm.plab{background:radial-gradient(circle at 30% 25%,#f6ffec,#cdfba6 32%,#a6f56f 58%,#6cc23a);color:#1b3127;box-shadow:inset 0 0 0 calc(var(--s) * .07) rgba(255,255,255,.65),0 0 0 1.5px #a6f56f,0 2px 8px rgba(80,160,40,.35)}
 .kptrack li.lock .kpm{opacity:.7}
 .kpbar.bronze i{background:linear-gradient(90deg,#b9763f,#f3c79a)}
 .kpbar.silver i{background:linear-gradient(90deg,#8c96a3,#e3e8ee)}
 .kpbar.gold i{background:linear-gradient(90deg,#c99a1e,#ffe08a)}
 .kpbar.blue i{background:linear-gradient(90deg,#173f9e,#6fb6ff)}
-.kpbar.plat i{background:linear-gradient(90deg,#6f80c9,#dfe7ff)}
+.kpbar.plab i{background:linear-gradient(90deg,#6cc23a,#a6f56f)}
 .kprw span.kpp{background:#eef8e6;color:#28553b}
 /* 프로필 응원팀 박스 휘장 */
 .kpbox{position:relative;border-top:4px solid var(--kpc,#c99a1e)}
-.kpbox.bronze{--kpc:#b9763f}.kpbox.silver{--kpc:#a7b1bd}.kpbox.gold{--kpc:#e2b32f}.kpbox.blue{--kpc:#2f7ff0}.kpbox.plat{--kpc:#8d9ddb}
+.kpbox.bronze{--kpc:#b9763f}.kpbox.silver{--kpc:#a7b1bd}.kpbox.gold{--kpc:#e2b32f}.kpbox.blue{--kpc:#2f7ff0}.kpbox.plab{--kpc:#a6f56f}
 .kpbadge{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px 3px 3px;border-radius:999px;font-size:11.5px;font-weight:800;vertical-align:middle;background:var(--chip);color:var(--ink)}
 /* ───── 11/29 밤: 구단 콘텐츠·혜택 토스식 연출 ───── */
 .tx{padding:6px 18px 24px;word-break:keep-all;overflow-wrap:anywhere}
@@ -712,6 +712,15 @@ html[data-theme=dark] .txl li.mk i{background:transparent}
 .sguide li small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
 .kptrack li.flash{animation:kpflash 1.2s ease-out}
 @keyframes kpflash{0%{background:#dbeaff}100%{background:transparent}}
+
+/* 11/30 모두 받기 */
+.txall{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding:12px 14px;border-radius:16px;background:#e8f3ff;animation:txin .45s ease-out .3s both;word-break:keep-all}
+.txall span{flex:1;font-size:13.5px;color:#1b2a4a}
+.txall b{color:#3182f6}
+.txall button{flex:none;font:inherit;font-size:13.5px;font-weight:800;color:#fff;background:#3182f6;padding:8px 14px;border-radius:10px;cursor:pointer}
+.txall button:disabled{background:#d1d6db;color:#fff;cursor:default}
+html[data-theme=dark] .txall{background:#0D3D5E}
+html[data-theme=dark] .txall span{color:#e8eef6}
 
 /* ───── 11/24 연출: 뽑기형 소개 화면 ───── */
 #phone{--fxhl:#1570ff;--fxbg:#fff;--fxcard:#fff;--fxsoft:#f1f3f5;--fxwin1:#c8f79f;--fxwin2:#7fd94a;--fxwintx:#17331a;--fxd1:#1570ff;--fxd2:#5aa0ff;--fxd3:#0b3d91}
@@ -1200,7 +1209,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
   const sPath = (k) => `<div class="spath">${['지역', '연고 구단', '콘텐츠·혜택', '예매', '첫 입장'].map((t, i) => `<span class="${i < k ? 'done' : i === k ? 'on' : ''}">${i + 1}. ${t}<\/span>`).join('')}<\/div>`;
   const sQR = () => { let h = 7, o = ''; for (let y = 0; y < 21; y++) for (let x = 0; x < 21; x++) { const f = (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13); let on; if (f) { const a = x > 13 ? x - 14 : x, b = y > 13 ? y - 14 : y; on = a === 0 || a === 6 || b === 0 || b === 6 || (a > 1 && a < 5 && b > 1 && b < 5); } else { h = (Math.imul(h, 1103515245) + 12345) & 0x7fffffff; on = (h >> 16) & 1; } o += `<i class="${on ? '' : 'o'}"><\/i>`; } return `<div class="sqr" aria-hidden="true">${o}<\/div>`; };
   // v02 K리그 패스: 플랩 매치·직관 1번 = 40점 × (1 + 0.1 × (연속 주·라운드 − 1)). 티어 0/250/500/750/1000. 점수는 화면에 숫자로 보여 주지 않는다.
-  const PASS_TIERS = [{ k: '루키', m: 'R', c: 'bronze', min: 0, star: '웰컴 선물 (응원·연고 구단 첫 직관 때)' }, { k: '비기너', m: 'B', c: 'silver', min: 250, d: 10, pc: 50, star: '플랩 양말' }, { k: '아마추어', m: 'A', c: 'gold', min: 500, d: 10, pc: 100, star: '연고 구단 MD샵 할인권' }, { k: '세미프로', m: 'sP', c: 'blue', min: 750, d: 15, pc: 200 }, { k: '프로', m: 'P', c: 'plat', min: 1000, d: 20, pc: 300, star: '구단 코치 풋살 클리닉' }];
+  const PASS_TIERS = [{ k: '루키', m: 'R', c: 'bronze', min: 0, star: '웰컴 선물 (응원·연고 구단 첫 직관 때)' }, { k: '비기너', m: 'B', c: 'silver', min: 250, d: 10, pc: 50, star: '플랩 양말' }, { k: '아마추어', m: 'A', c: 'gold', min: 500, d: 10, pc: 100, star: '연고 구단 MD샵 할인권' }, { k: '세미프로', m: 'sP', c: 'blue', min: 750, d: 15, pc: 200 }, { k: '프로', m: 'P', c: 'plab', min: 1000, d: 20, pc: 300, star: '구단 코치 풋살 클리닉' }];
   const passMark = (i, sz) => { const t = PASS_TIERS[i]; return `<span class="kpm ${t.c}" style="--s:${sz}px" aria-label="K리그 ${t.k}">${t.m}<\/span>`; };
   const PASS_DEMO = [120, 372, 656, 860, 1100];   // 시연 단계별 점수(규칙상 4의 배수). 아마추어 656 → 입장 뒤 700 = 게이지 80%
   const passScore = () => PASS_DEMO[+S.ptier || 0] + (S.entered ? 44 : 0);
@@ -1209,6 +1218,8 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
   const clubMD = () => { const cs = S.club !== '없음' ? S.club : null, col = cs ? clubColors(cs) : ['#28553b', '#1b3127']; const items = [['홈 유니폼', '👕'], ['머플러', '🧣'], ['응원 타월', '🏳️'], ['키링·굿즈', '🔑']];
     return `<h2 class="sh3 ins">입점 예정 · ${cs ? esc(cs) + ' ' : '응원 구단 '}MD<small>응원 구단에 따라 MD가 달라져요 · 구단과 협의하면 플랩 스토어에서도 함께 팔 수 있어요<\/small><\/h2><div class="smd ins" style="--c1:${col[0]};--c2:${col[1]}"><div class="smh">${shield(cs, 34)}<div><b>${cs ? esc(clubName(cs)) : '내 응원 구단'} 공식 MD<\/b><small>구단 협의 후 입점 · 시연 예시<\/small><\/div><span class="soon">입점 예정<\/span><\/div><div class="smg">${items.map(([n, e]) => `<div><i>${e}<\/i><b>${n}<\/b><span>입점 예정<\/span><\/div>`).join('')}<\/div><button class="salert ${S.mdAlert ? 'on' : ''}" data-mdalert="1">${S.mdAlert ? '입점 알림 받는 중 ✓' : '🔔 입점 시 알림받기'}<\/button><p>K리그 패스 아마추어 보상 <b>연고 구단 MD샵 할인권<\/b>도 여기서 쓸 수 있게 하는 안 (협의)<\/p><\/div>`; };
   // 11/30 구단 혜택 '받기' → 실제 화면 연결
+  const PERK_NEED = { guide: 0, card: 0, coupon: 1, md: 2, clinic: 4 };
+  const perkLeft = () => { const P = passInfo(), g = S.perkGot || {}; return Object.keys(PERK_NEED).filter((k) => P.i >= PERK_NEED[k] && !g[k]); };
   const perkGuide = (cs) => { const sh = document.getElementById('sheet'), st = CST[cs] || {};
     sh.innerHTML = `<div class="sc sguide" role="dialog" aria-label="첫 직관 가이드"><h3>${shield(cs, 24)} ${esc(clubName(cs))} 첫 직관 가이드<\/h3><ul><li><i>📍<\/i><div><b>경기장 가는 길<\/b><small>${esc(st.stadium || '홈 경기장')} · 대중교통·주차 안내<\/small><\/div><\/li><li><i>💺<\/i><div><b>좌석 고르기<\/b><small>처음이면 어디가 좋은지 · 응원석·일반석·가족석 분위기<\/small><\/div><\/li><li><i>🎵<\/i><div><b>응원가 미리 듣기<\/b><small>대표 응원가와 박수 타이밍<\/small><\/div><\/li><li><i>🎒<\/i><div><b>반입 안내<\/b><small>가져가도 되는 것·안 되는 것 (구단 규정 기준)<\/small><\/div><\/li><\/ul><p class="small">내용은 구단이 주는 자료로 채워요 · 시연 예시 · 지금은 ${clubTicket(cs)}<\/p><div class="two"><button class="y" data-perkgo="booking">홈경기 예매 안내<\/button><button class="n" data-act="sclose">닫기<\/button><\/div><\/div>`;
     sh.classList.add('on'); };
@@ -1247,6 +1258,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
       return `${bk('', 1)}${sPath(2)}<div class="tx">
         <div class="txh"><h2>${esc(clubName(cs))} 팬이 되면<br><em>첫 직관 선물<\/em>이 기다려요<\/h2><p>플랩에서 만난 새 팬에게 구단이 주는 혜택<\/p><\/div>
         <div class="txgift" style="--c1:${col[0]};--c2:${col[1]}"><span class="cf">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"><\/i>`).join('')}<\/span><span class="tg">첫 혜택<\/span>${shield(cs, 46)}<b>웰컴 선물<\/b><small>응원·연고 구단 첫 직관 때 게이트에서 받아요<\/small><\/div>
+        ${(() => { const n = perkLeft().length; return `<div class="txall"><span>${n ? `지금 받을 수 있는 혜택 <b>${n}개<\/b>` : '받을 수 있는 혜택을 모두 받았어요'}<\/span><button data-perkall="1"${n ? '' : ' disabled'}>${n ? '모두 받기' : '받음'}<\/button><\/div>`; })()}
         <ul class="txl">${rows.map((r, k) => `<li style="--d:${0.35 + k * 0.09}s" class="${has(r) ? 'got' : P.i < r[4] && r[0] !== 'clinic' ? 'lock' : ''}${/^<(span|img)/.test(r[1]) ? ' mk' : ''}"><i>${r[1]}<\/i><div><b>${r[2]}<\/b><small>${r[3]}<\/small><\/div><button data-perk="${r[0]}">${lab(r)}<\/button><\/li>`).join('')}<\/ul>
         <div class="txtk"><span>방금<\/span> ${esc(cs)} 팬 김*정 님이 웰컴 선물을 받았어요<\/div>
         <button class="txcta" data-go="booking">홈경기 예매 안내 보기<\/button>
@@ -1295,7 +1307,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
       <div class="rc"><h2 style="font-size:16px">매치 정보<\/h2><ul class="ftlist"><li><span>경기<\/span><b>공격-미드 · 미드-수비 · 수비-공격 맞대결<\/b><\/li><li><span>미션<\/span><b>마피아·주사위 미션, 파이널 승부차기<\/b><\/li><li><span>기부<\/span><b>언더독 골·미션 성공으로 적립 → 유소년팀 축구화<\/b><\/li><li><span>발표<\/span><b>2월 15일 플랩 알림<\/b><\/li><li><span>확인할 것<\/span><b>참가 수요 · 운영 가능성<\/b><\/li><\/ul><\/div>${EVENT2('feb')}<div class="rc"><button class="go sq" data-go="tkl">다음 단계 · 여름 팀 K리그 행사 보기<\/button><\/div>`;
     },
     // ─────── 11/29 v02: K리그 패스 = 점수 누적형 티어 패스 (롤 이벤트 패스·EA FC 시즌 패스·포트나이트 배틀 패스 참고) ───────
-    // 11/29 밤 사용자 지시: 마크 R·B·A·sP·P(브론즈·실버·골드·블루·백금), 할인권은 모두 1회권, 승급 피스 50·100·200·300
+    // 11/29 밤 사용자 지시: 마크 R·B·A·sP·P(브론즈·실버·골드·블루·플랩 연두), 할인권은 모두 1회권, 승급 피스 50·100·200·300
     kpass() {
       const P = passInfo(), T = PASS_TIERS;
       const cp = (t) => (t.d ? `<span>K리그 직관 ${t.d}% · 1회<\/span><span>플랩 매치 ${t.d}% · 1회<\/span><span>AI 리포트 ${t.d}% · 1회<\/span><span>플랩 스토어 ${t.d}% · 1회<\/span><span class="kpp">피스 +${t.pc}<\/span><span class="tk">응모권 +1<\/span>` : '');
@@ -1765,7 +1777,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
     club: { app: { title: '2단계 · 응원팀', rows: [['추가', '응원팀 페이지: 이번 시즌 기록, 같은 유형 K리거, 다음 경기와 30분 전 알림, 홈경기 할인 쿠폰.'], ['근거', 'K리그 공식 일정 기준입니다.'], ['확인', '구단 채널·굿즈 등 구단 협의 범위.']] } },
     calendar: { app: { title: '2단계 · 일정과 경기 알림', rows: [['추가', '내 응원팀 경기 일정, 경기 시작 30분 전 알림, 예매 연결. 팀 K리그 일정(7월) 안내.'], ['근거', 'K리그 공식 일정 기준(시연은 2026 일정).'], ['확인', '알림 발송 주체와 빈도.']] } },
     store: { app: { title: '2단계 · 플랩 스토어', rows: [['추가', 'K리그 상품 칸: 직관 예매 할인권, 팀 K리그 저지, K리그×산리오 굿즈, 공식 카드·하비 박스. 래플·10피스 뽑기에도 K리그 상품.'], ['근거', '지금 플랩 스토어 구조와 피스 산정 방식에 맞춘 제안입니다.'], ['확인', '상품 공급·라이선스·피스 가격(연맹·플랩·권리사 협의).']] } },
-    kpass: { app: { title: '2단계 · K리그 패스', rows: [['추가', '점수 누적형 티어 패스: 플랩 매치·K리그 직관 1번마다 같은 기본 점수, 연속 출전 주·연속 직관 라운드가 쌓일수록 1마다 +10%. 티어는 플랩 레벨 이름을 빌린 K리그 루키(R)·비기너(B)·아마추어(A)·세미프로(sP)·프로(P), 마크 색은 브론즈·실버·골드·블루·백금. 승급할 때마다 1회 할인권 4종(K리그 직관·플랩 매치·AI 리포트·플랩 스토어: 비기너·아마추어 10%, 세미프로 15%, 프로 20%, 예시), 피스 50·100·200·300, 여름 팀 K리그 응모권 +1. 웰컴 선물(루키) → 플랩 양말(비기너) → 연고 구단 MD샵 할인권(아마추어) → 구단 코치 풋살 클리닉(프로, 마지막).'], ['근거', '롤 이벤트 패스(마일스톤마다 보상), EA FC 시즌 패스(점수 구간마다 보상), 포트나이트 배틀 패스(시즌 마감·큰 보상 마일스톤). 점수는 숫자 대신 게이지로 보여 줍니다.'], ['확인', '직관 인증 방법(예매 내역·현장 QR).']] } },
+    kpass: { app: { title: '2단계 · K리그 패스', rows: [['추가', '점수 누적형 티어 패스: 플랩 매치·K리그 직관 1번마다 같은 기본 점수, 연속 출전 주·연속 직관 라운드가 쌓일수록 1마다 +10%. 티어는 플랩 레벨 이름을 빌린 K리그 루키(R)·비기너(B)·아마추어(A)·세미프로(sP)·프로(P), 마크 색은 브론즈·실버·골드·블루·플랩 연두(프로). 승급할 때마다 1회 할인권 4종(K리그 직관·플랩 매치·AI 리포트·플랩 스토어: 비기너·아마추어 10%, 세미프로 15%, 프로 20%, 예시), 피스 50·100·200·300, 여름 팀 K리그 응모권 +1. 웰컴 선물(루키) → 플랩 양말(비기너) → 연고 구단 MD샵 할인권(아마추어) → 구단 코치 풋살 클리닉(프로, 마지막).'], ['근거', '롤 이벤트 패스(마일스톤마다 보상), EA FC 시즌 패스(점수 구간마다 보상), 포트나이트 배틀 패스(시즌 마감·큰 보상 마일스톤). 점수는 숫자 대신 게이지로 보여 줍니다.'], ['확인', '직관 인증 방법(예매 내역·현장 QR).']] } },
     aireport: { app: { title: '2단계 · AI 리포트', rows: [['추가', 'AI 리포트에 응원팀 띠와 같은 유형 K리거 비교.'], ['근거', '지금 AI 리포트 구성을 그대로 씁니다.'], ['확인', '선수 데이터 사용 범위.']] } },
     coupon: { app: { title: '3단계 · 직관 쿠폰', rows: [['추가', '응원팀 홈경기 티켓 할인 쿠폰(3단계 기본 혜택), 다음 홈경기와 예매처.'], ['근거', '멤버십·시즌권보다 가벼운 혜택으로 첫 직관 부담을 낮춥니다.'], ['확인', '할인율·적용 구단·예매처 연동.']] } },
     tkl: { app: { title: '3단계 · 팀 K리그 스페셜 매치', rows: [['추가', '팀 K리그 기간, 선수와 플랩 이용자가 한 팀으로 풋살. K리그 패스 응모권으로 응모.'], ['근거', '1단계 파일럿의 참가 수요·운영 규모 결과로 인원·방식을 정합니다.'], ['확인', '2027년 여름 팀 K리그 일정.']] } },
@@ -1989,6 +2001,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
       if (k === 'pass') { go('kpass'); return; }
       if (k === 'md') { S.perkGot.md = 1; (S.fxSeen = S.fxSeen || {}).store = 1; go('store'); scrollTo2('.smd'); toast(`${S.club !== '없음' ? S.club : '연고 구단'} MD샵 할인권을 받았어요 (시연) · 입점하면 여기서 써요`); return; }
       if (k === 'clinic') { S.perkGot.clinic = 1; go('kpass'); scrollTo2('.kptrack li', 1); toast('구단 코치 풋살 클리닉 신청권을 받았어요 (시연)'); return; } }
+    if ((b = q('[data-perkall]'))) { const L = perkLeft(); if (!L.length) return; S.perkGot = S.perkGot || {}; L.forEach((k) => { S.perkGot[k] = 1; }); const y = view().scrollTop; render(true); view().scrollTop = y; toast(`혜택 ${L.length}개를 한 번에 받았어요 (시연)`); return; }
     if ((b = q('[data-perkgo]'))) { document.getElementById('sheet').classList.remove('on'); go(b.dataset.perkgo); return; }
     if ((b = q('[data-mdgo]'))) { scrollTo2('.smd'); return; }
     if ((b = q('[data-mdalert]'))) { S.mdAlert = !S.mdAlert; const y = view().scrollTop; render(true); view().scrollTop = y; toast(S.mdAlert ? '구단 MD가 들어오면 플랩 알림으로 알려 드릴게요 (시연)' : '입점 알림을 껐어요'); return; }
