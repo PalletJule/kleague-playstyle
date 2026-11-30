@@ -644,20 +644,20 @@ html[data-theme=dark] .kprw span.st{background:rgba(255,190,60,.18);color:#ffc96
 .kpm.silver{background:radial-gradient(circle at 30% 25%,#ffffff,#c8d0da 55%,#8c96a3);color:#2c3440}
 .kpm.gold{background:radial-gradient(circle at 30% 25%,#fff3b0,#f0c445 55%,#b38412);color:#4a3600}
 .kpm.blue{background:radial-gradient(circle at 30% 25%,#a9d6ff,#2f7ff0 55%,#173f9e);color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35)}
-.kpm.plat{background:radial-gradient(circle at 30% 25%,#ffffff,#dfe7f2 45%,#b7c4d6 70%,#e8ecff);color:#334155;box-shadow:inset 0 0 0 calc(var(--s) * .07) rgba(255,255,255,.8),0 0 0 1.5px #c9d5f5,0 2px 8px rgba(80,110,180,.3)}
-.kptrack li.lock .kpm{filter:grayscale(.75);opacity:.55}
+.kpm.plat{background:radial-gradient(circle at 30% 25%,#ffffff,#e4ecff 30%,#a9b9ea 62%,#6f80c9);color:#1f2a66;box-shadow:inset 0 0 0 calc(var(--s) * .07) rgba(255,255,255,.75),0 0 0 1.5px #b9c6f2,0 2px 8px rgba(80,100,190,.35)}
+.kptrack li.lock .kpm{opacity:.7}
 .kpbar.bronze i{background:linear-gradient(90deg,#b9763f,#f3c79a)}
 .kpbar.silver i{background:linear-gradient(90deg,#8c96a3,#e3e8ee)}
 .kpbar.gold i{background:linear-gradient(90deg,#c99a1e,#ffe08a)}
 .kpbar.blue i{background:linear-gradient(90deg,#173f9e,#6fb6ff)}
-.kpbar.plat i{background:linear-gradient(90deg,#9fb0c7,#eef2ff)}
+.kpbar.plat i{background:linear-gradient(90deg,#6f80c9,#dfe7ff)}
 .kprw span.kpp{background:#eef8e6;color:#28553b}
 /* 프로필 응원팀 박스 휘장 */
 .kpbox{position:relative;border-top:4px solid var(--kpc,#c99a1e)}
-.kpbox.bronze{--kpc:#b9763f}.kpbox.silver{--kpc:#a7b1bd}.kpbox.gold{--kpc:#e2b32f}.kpbox.blue{--kpc:#2f7ff0}.kpbox.plat{--kpc:#b7c4d6}
+.kpbox.bronze{--kpc:#b9763f}.kpbox.silver{--kpc:#a7b1bd}.kpbox.gold{--kpc:#e2b32f}.kpbox.blue{--kpc:#2f7ff0}.kpbox.plat{--kpc:#8d9ddb}
 .kpbadge{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px 3px 3px;border-radius:999px;font-size:11.5px;font-weight:800;vertical-align:middle;background:var(--chip);color:var(--ink)}
 /* ───── 11/29 밤: 구단 콘텐츠·혜택 토스식 연출 ───── */
-.tx{padding:6px 18px 24px}
+.tx{padding:6px 18px 24px;word-break:keep-all;overflow-wrap:anywhere}
 .txh{text-align:center;padding:14px 0 6px}
 .txh h2{font-size:25px;line-height:1.32;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .txh h2 em{font-style:normal;color:#3182f6}
@@ -677,15 +677,41 @@ html[data-theme=dark] .kprw span.st{background:rgba(255,190,60,.18);color:#ffc96
 .txl li div{flex:1;min-width:0}
 .txl li b{display:block;font-size:15px;color:var(--ink)}
 .txl li small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
-.txl li span{font-size:12.5px;font-weight:800;color:#3182f6;background:#e8f3ff;padding:6px 10px;border-radius:10px;white-space:nowrap}
-.txl li:last-child span{background:#3182f6;color:#fff}
+.txl li>button{font:inherit;font-size:12.5px;font-weight:800;color:#3182f6;background:#e8f3ff;padding:7px 11px;border-radius:10px;white-space:nowrap;cursor:pointer;flex:none;transition:transform .12s}
+.txl li>button:active{transform:scale(.94)}
+.txl li:last-child>button{background:#3182f6;color:#fff}
+.txl li.lock>button,.txl li:last-child.lock>button{background:#f2f4f6;color:#6b7684}
+.txl li.got>button,.txl li:last-child.got>button{background:#e5f8ee;color:#0a9c5a}
+.txl li.mk i{background:transparent}
+.txl li.mk i img{width:34px;height:34px;object-fit:contain}
+.txl li.lock .kpm{opacity:.75}
 @keyframes txin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .txtk{margin:16px 0 0;padding:10px 14px;border-radius:14px;background:#f2f4f6;font-size:13px;color:var(--sub);text-align:center;animation:txin .45s ease-out 1s both}
 .txtk span{font-weight:800;color:#f04452;margin-right:4px}
-.txcta{display:block;width:100%;height:54px;margin-top:14px;border-radius:16px;background:#3182f6;color:#fff;font-size:17px;font-weight:800;animation:txin .45s ease-out 1.1s both}
+.txcta{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 12px;width:100%;height:54px;margin-top:14px;border-radius:16px;background:#3182f6;color:#fff;font-size:17px;font-weight:800;animation:txin .45s ease-out 1.1s both}
 .txnote{margin-top:10px;text-align:center;font-size:11.5px;color:var(--mut)}
 html[data-theme=dark] .txl li i,html[data-theme=dark] .txtk{background:#0D3D5E}
-html[data-theme=dark] .txl li span{background:rgba(49,130,246,.2)}
+html[data-theme=dark] .txl li>button{background:rgba(49,130,246,.2)}
+html[data-theme=dark] .txl li.mk i{background:transparent}
+
+/* 11/30 플랩 스토어 배너 → 구단 MD 입점 예정 바로가기, 입점 알림 */
+.shero.smdgo{cursor:pointer}
+.shero.smdgo .cta{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;background:#fff;color:#17213a;padding:5px 10px;border-radius:999px}
+.smd.flash{animation:smdflash 1.2s ease-out}
+@keyframes smdflash{0%{box-shadow:0 0 0 0 rgba(49,130,246,.9)}100%{box-shadow:0 0 0 14px rgba(49,130,246,0)}}
+.smd .salert{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;margin-top:12px;height:44px;border-radius:12px;background:#fff;color:#17213a;font:inherit;font-size:14.5px;font-weight:800;cursor:pointer}
+.smd .salert.on{background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+/* 11/30 첫 직관 가이드 시트 */
+.sguide h3{display:flex;align-items:center;gap:8px}
+.kcard.flash,.pro.flash{animation:kpflash 1.2s ease-out}
+.sguide ul{list-style:none;margin:6px 0 0;padding:0}
+.sguide li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);word-break:keep-all}
+.sguide li:last-child{border-bottom:0}
+.sguide li i{font-style:normal;font-size:20px;width:28px;text-align:center;flex:none}
+.sguide li b{display:block;font-size:14.5px}
+.sguide li small{display:block;font-size:12.5px;color:var(--sub);margin-top:2px}
+.kptrack li.flash{animation:kpflash 1.2s ease-out}
+@keyframes kpflash{0%{background:#dbeaff}100%{background:transparent}}
 
 /* ───── 11/24 연출: 뽑기형 소개 화면 ───── */
 #phone{--fxhl:#1570ff;--fxbg:#fff;--fxcard:#fff;--fxsoft:#f1f3f5;--fxwin1:#c8f79f;--fxwin2:#7fd94a;--fxwintx:#17331a;--fxd1:#1570ff;--fxd2:#5aa0ff;--fxd3:#0b3d91}
@@ -836,6 +862,8 @@ html[data-theme=dark] .sqr{background-color:var(--card)}
 html[data-theme=dark] .smd .smh .emb{background-color:var(--card)}
 html[data-theme=dark] .txgift .emb{background-color:var(--card)}
 html[data-theme=dark] .txl li{background-color:var(--card)}
+html[data-theme=dark] .shero.smdgo .cta{background-color:var(--card);color:var(--ink)}
+html[data-theme=dark] .smd .salert{background-color:var(--card);color:var(--ink)}
 
 /* ───── 11/24 다크 모드: K리그 CI 블루 PANTONE 285 C(#0072CE) · 블루블랙 PANTONE 2965 C(#00263E). 연두는 플랩 요소에만 ───── */
 html[data-theme=dark]{color-scheme:dark;--k285:#0072CE;--k2965:#00263E;--card:#08324F;
@@ -898,7 +926,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
   ];
   // 11/11 사용자 지시: 0단계 = 지금 플랩 앱 홈(변경 없음) + 배너 한 장 「K리그 × PLAB 베타 테스트 참여하기!」 → 누르면 1단계 프로필.
   // '11월 시범' 보기는 안내 판에서 뺐다(앱에 넣으면만 진행). 시범용 코드는 남아 있지만 화면에서 들어갈 길이 없다.
-  const INIT = () => ({ ptier: 2, local: { sido: '대전', sgg: '유성구' }, localPick: null, entered: false, mode: 'app', mark: true, screen: 'ft', ftWeb: true, ftStep: 'ft_quiz', ftReset: true, fxSeen: {}, bslide: 0, stack: [], name: '민재', quiz: null, date: 21, browse: null, club: '대전', type: '마에스트로', lv: '아마추어3', count: true, show: true, gate: true, applied: {}, formDone: {}, match: 'M1', team: 0, interest: null, ntc: true, tmpl: 2, joined: false, wished: false, aitab: 'home', aitpl: 1, aimet: 0, aimp: null, cbg: 'photo', clay: 'big', cmet: 'r', cdst: 'igs', csent: false, scat: 'all', spage: 'main', mtab: 'chat', chat: [], tkIn: false, tkZone: null, tkLead: false });
+  const INIT = () => ({ perkGot: {}, mdAlert: false, ptier: 2, local: { sido: '대전', sgg: '유성구' }, localPick: null, entered: false, mode: 'app', mark: true, screen: 'ft', ftWeb: true, ftStep: 'ft_quiz', ftReset: true, fxSeen: {}, bslide: 0, stack: [], name: '민재', quiz: null, date: 21, browse: null, club: '대전', type: '마에스트로', lv: '아마추어3', count: true, show: true, gate: true, applied: {}, formDone: {}, match: 'M1', team: 0, interest: null, ntc: true, tmpl: 2, joined: false, wished: false, aitab: 'home', aitpl: 1, aimet: 0, aimp: null, cbg: 'photo', clay: 'big', cmet: 'r', cdst: 'igs', csent: false, scat: 'all', spage: 'main', mtab: 'chat', chat: [], tkIn: false, tkZone: null, tkLead: false });
   let S = INIT();
 
   const club = (s) => D.clubs.find((c) => c.short === s);
@@ -1179,7 +1207,12 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
   const passInfo = () => { const sc = passScore(); let i = 0; PASS_TIERS.forEach((t, k) => { if (sc >= t.min) i = k; }); const nx = PASS_TIERS[i + 1]; return { i, next: !!nx, pct: nx ? Math.round(100 * (sc - PASS_TIERS[i].min) / (nx.min - PASS_TIERS[i].min)) : 100, left: nx ? Math.max(1, Math.ceil((nx.min - sc) / 64)) : 0 }; };
   const passName = () => 'K리그 ' + PASS_TIERS[passInfo().i].k;
   const clubMD = () => { const cs = S.club !== '없음' ? S.club : null, col = cs ? clubColors(cs) : ['#28553b', '#1b3127']; const items = [['홈 유니폼', '👕'], ['머플러', '🧣'], ['응원 타월', '🏳️'], ['키링·굿즈', '🔑']];
-    return `<h2 class="sh3 ins">입점 예정 · ${cs ? esc(cs) + ' ' : '응원 구단 '}MD<small>응원 구단에 따라 MD가 달라져요 · 구단과 협의하면 플랩 스토어에서도 함께 팔 수 있어요<\/small><\/h2><div class="smd ins" style="--c1:${col[0]};--c2:${col[1]}"><div class="smh">${shield(cs, 34)}<div><b>${cs ? esc(clubName(cs)) : '내 응원 구단'} 공식 MD<\/b><small>구단 협의 후 입점 · 시연 예시<\/small><\/div><span class="soon">입점 예정<\/span><\/div><div class="smg">${items.map(([n, e]) => `<div><i>${e}<\/i><b>${n}<\/b><span>입점 예정<\/span><\/div>`).join('')}<\/div><p>K리그 패스 아마추어 보상 <b>연고 구단 MD샵 할인권<\/b>도 여기서 쓸 수 있게 하는 안 (협의)<\/p><\/div>`; };
+    return `<h2 class="sh3 ins">입점 예정 · ${cs ? esc(cs) + ' ' : '응원 구단 '}MD<small>응원 구단에 따라 MD가 달라져요 · 구단과 협의하면 플랩 스토어에서도 함께 팔 수 있어요<\/small><\/h2><div class="smd ins" style="--c1:${col[0]};--c2:${col[1]}"><div class="smh">${shield(cs, 34)}<div><b>${cs ? esc(clubName(cs)) : '내 응원 구단'} 공식 MD<\/b><small>구단 협의 후 입점 · 시연 예시<\/small><\/div><span class="soon">입점 예정<\/span><\/div><div class="smg">${items.map(([n, e]) => `<div><i>${e}<\/i><b>${n}<\/b><span>입점 예정<\/span><\/div>`).join('')}<\/div><button class="salert ${S.mdAlert ? 'on' : ''}" data-mdalert="1">${S.mdAlert ? '입점 알림 받는 중 ✓' : '🔔 입점 시 알림받기'}<\/button><p>K리그 패스 아마추어 보상 <b>연고 구단 MD샵 할인권<\/b>도 여기서 쓸 수 있게 하는 안 (협의)<\/p><\/div>`; };
+  // 11/30 구단 혜택 '받기' → 실제 화면 연결
+  const perkGuide = (cs) => { const sh = document.getElementById('sheet'), st = CST[cs] || {};
+    sh.innerHTML = `<div class="sc sguide" role="dialog" aria-label="첫 직관 가이드"><h3>${shield(cs, 24)} ${esc(clubName(cs))} 첫 직관 가이드<\/h3><ul><li><i>📍<\/i><div><b>경기장 가는 길<\/b><small>${esc(st.stadium || '홈 경기장')} · 대중교통·주차 안내<\/small><\/div><\/li><li><i>💺<\/i><div><b>좌석 고르기<\/b><small>처음이면 어디가 좋은지 · 응원석·일반석·가족석 분위기<\/small><\/div><\/li><li><i>🎵<\/i><div><b>응원가 미리 듣기<\/b><small>대표 응원가와 박수 타이밍<\/small><\/div><\/li><li><i>🎒<\/i><div><b>반입 안내<\/b><small>가져가도 되는 것·안 되는 것 (구단 규정 기준)<\/small><\/div><\/li><\/ul><p class="small">내용은 구단이 주는 자료로 채워요 · 시연 예시 · 지금은 ${clubTicket(cs)}<\/p><div class="two"><button class="y" data-perkgo="booking">홈경기 예매 안내<\/button><button class="n" data-act="sclose">닫기<\/button><\/div><\/div>`;
+    sh.classList.add('on'); };
+  const scrollTo2 = (sel, last) => setTimeout(() => { const v = view(), a = v.querySelectorAll(sel), e = last ? a[a.length - 1] : a[0]; if (!e) return; v.scrollTo({ top: Math.max(0, e.offsetTop - 90), behavior: 'smooth' }); e.classList.add('flash'); setTimeout(() => e.classList.remove('flash'), 1300); }, 80);
   const EVENT2 = (cur) => `<div class="rc ins"><h2 class="sh2">두 행사는 목적이 달라요<\/h2><div class="ev2"><div class="${cur === 'feb' ? 'on' : ''}"><span class="sev feb">2월 파일럿<\/span><b>은퇴 선수 레전드 매치<\/b><dl><dt>목적<\/dt><dd>참가 수요·운영 가능성 확인<\/dd><dt>선수<\/dt><dd>은퇴 선수 3명 (섭외 협의 예시)<\/dd><dt>대상<\/dt><dd>럭키드로우 당첨자 15명 (1월 응모)<\/dd><dt>다음 행동<\/dt><dd>응모·참가 결과로 여름 인원·방식 결정<\/dd><\/dl><\/div><div class="${cur === 'sum' ? 'on' : ''}"><span class="sev sum">여름 팀 K리그<\/span><b>현역 선수 스페셜 매치<\/b><dl><dt>목적<\/dt><dd>팀 K리그 경험 → 구단 홈경기 첫 직관<\/dd><dt>선수<\/dt><dd>팀 K리그 현역 선수 (구단 협의)<\/dd><dt>대상<\/dt><dd>K리그 패스 티어 응모권 보유자<\/dd><dt>다음 행동<\/dt><dd>오픈 트레이닝 → 연고 구단 홈경기 예매·입장<\/dd><\/dl><\/div><\/div><\/div>`;
   // ─────── 화면 ───────
   const SCREENS = {
@@ -1205,12 +1238,16 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
     },
     clubperk() {
       // 11/29 밤 사용자 지시: '기존안·협의' 표시를 빼고 토스 연출(큰 두 줄 제목·강조어·카드 팝·색 점·당첨 소식 띠·큰 버튼) 스타일로
-      const cs = myLocal(), col = clubColors(cs), pro = aiPro(cs, S.type);
-      const rows = [['🧭', '첫 직관 가이드', '경기장 가는 길 · 좌석 · 응원가 · 반입 안내'], ['🃏', '나와 닮은 선수 카드', pro ? `${esc(cs)} ${esc(pro.name)} · ${esc(S.type)}` : `같은 유형의 ${esc(cs)} 선수`], ['🎟️', '홈경기 1회 할인권', 'K리그 패스 비기너부터 · 티어가 오를수록 커져요'], ['⚡', '직관하면 K리그 패스 점수', '연달아 직관하면 1라운드마다 +10%'], ['🛍️', `${esc(cs)} MD샵 할인권`, 'K리그 패스 아마추어 달성 보상'], ['⚽', '구단 코치 풋살 클리닉', 'K리그 패스 프로 달성 보상']];
+      const cs = myLocal(), col = clubColors(cs), pro = aiPro(cs, S.type), P = passInfo(), got = S.perkGot || {};
+      // 11/30 사용자 지시: '받기'를 누르면 실제 화면으로 연결, K리그 패스 항목은 해당 티어 마크(색)로
+      // [키, 아이콘, 제목, 설명, 필요 티어]
+      const rows = [['guide', '🧭', '첫 직관 가이드', '경기장 가는 길 · 좌석 · 응원가 · 반입 안내', 0], ['card', psImg(S.type === '모름' ? '마에스트로' : S.type) || '🃏', '나와 닮은 선수 카드', pro ? `${esc(cs)} ${esc(pro.name)} · ${esc(S.type)}` : `같은 유형의 ${esc(cs)} 선수`, 0], ['coupon', passMark(1, 30), '홈경기 1회 할인권', 'K리그 패스 비기너부터 · 티어가 오를수록 커져요', 1], ['pass', passMark(P.i, 30), '직관하면 K리그 패스 점수', '연달아 직관하면 1라운드마다 +10%', 0], ['md', passMark(2, 30), `${esc(cs)} MD샵 할인권`, 'K리그 패스 아마추어 달성 보상', 2], ['clinic', passMark(4, 30), '구단 코치 풋살 클리닉', 'K리그 패스 프로 달성 보상', 4]];
+      const has = (r) => got[r[0]] && P.i >= r[4];
+      const lab = (r) => (has(r) ? '받음' : r[0] === 'clinic' ? '마지막 선물' : P.i < r[4] ? `${PASS_TIERS[r[4]].k} 달성 시` : r[0] === 'pass' ? '보기' : '받기');
       return `${bk('', 1)}${sPath(2)}<div class="tx">
         <div class="txh"><h2>${esc(clubName(cs))} 팬이 되면<br><em>첫 직관 선물<\/em>이 기다려요<\/h2><p>플랩에서 만난 새 팬에게 구단이 주는 혜택<\/p><\/div>
         <div class="txgift" style="--c1:${col[0]};--c2:${col[1]}"><span class="cf">${Array.from({ length: 14 }, (_, k) => `<i style="--k:${k}"><\/i>`).join('')}<\/span><span class="tg">첫 혜택<\/span>${shield(cs, 46)}<b>웰컴 선물<\/b><small>응원·연고 구단 첫 직관 때 게이트에서 받아요<\/small><\/div>
-        <ul class="txl">${rows.map((r, k) => `<li style="--d:${0.35 + k * 0.09}s"><i>${r[0]}<\/i><div><b>${r[1]}<\/b><small>${r[2]}<\/small><\/div><span>${k === rows.length - 1 ? '마지막 선물' : '받기'}<\/span><\/li>`).join('')}<\/ul>
+        <ul class="txl">${rows.map((r, k) => `<li style="--d:${0.35 + k * 0.09}s" class="${has(r) ? 'got' : P.i < r[4] && r[0] !== 'clinic' ? 'lock' : ''}${/^<(span|img)/.test(r[1]) ? ' mk' : ''}"><i>${r[1]}<\/i><div><b>${r[2]}<\/b><small>${r[3]}<\/small><\/div><button data-perk="${r[0]}">${lab(r)}<\/button><\/li>`).join('')}<\/ul>
         <div class="txtk"><span>방금<\/span> ${esc(cs)} 팬 김*정 님이 웰컴 선물을 받았어요<\/div>
         <button class="txcta" data-go="booking">홈경기 예매 안내 보기<\/button>
         <p class="txnote">구단별 혜택은 구단과 협의해 정하는 시연 예시예요<\/p><\/div>`;
@@ -1637,7 +1674,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
       const goal = app ? STORE.find((x) => x.id === 'KL-01') : STORE.find((x) => x.id === 'PH-04');
       const cats = [['all', '전체'], ['cp', '플랩 쿠폰'], ['ph', '플랩 메이드'], ['kl', 'K리그']];
       const items = storeItems(), plab = items.filter((x) => x.cat !== 'kl'), kl = items.filter((x) => x.cat === 'kl');
-      return `${hdr('플랩 스토어<sup>Beta<\/sup>')}<div class="shero"><img src="${A.st_hero}" alt=""><div><small>상품 뽑기<\/small><b>10피스로<br>바로 뽑아요<\/b><\/div><span class="pg2">1 / ${app ? 4 : 3}<\/span><\/div>
+      return `${hdr('플랩 스토어<sup>Beta<\/sup>')}${app ? `<div class="shero smdgo ins" data-mdgo="1" role="button" tabindex="0" aria-label="구단 MD 입점 예정 보기"><img src="${A.st_hero}" alt=""><div><small>${S.club !== '없음' ? esc(S.club) + ' MD' : '구단 MD'} 입점 예정<\/small><b>구단 MD가<br>곧 들어와요!<\/b><span class="cta">입점 예정 보기 ›<\/span><\/div>` : `<div class="shero"><img src="${A.st_hero}" alt=""><div><small>상품 뽑기<\/small><b>10피스로<br>바로 뽑아요<\/b><\/div>`}<span class="pg2">1 / ${app ? 4 : 3}<\/span><\/div>
         ${app ? `<button class="kstrip ins" data-scat="kl">${coLogo(13, true)}<span><b>K리그 상품이 들어왔어요<\/b><small>직관 할인권 · 팀 K리그 저지 · 카드<\/small><\/span>${ic('chevR')}<\/button>` : ''}
         <div class="sgo ${app ? 'ins' : ''}" data-prod="${goal.id}" role="button" tabindex="0"><div class="gt"><div class="gi">${sImg(goal)}<\/div><div><b>${esc(goal.name)}<\/b><span class="pp"><i><\/i>${PIECES >= goal.pc ? goal.pc : PIECES} / ${goal.pc}<\/span><\/div>${ic('chevR')}<\/div><p>다음 매치 참가 완료 시 <span class="pp"><i><\/i>+35 피스<\/span><\/p><div class="sbar"><i style="width:${Math.min(100, (PIECES / goal.pc) * 100)}%"><\/i><span style="left:33%">+25P<br><small>연속 기록 1주<\/small><\/span><span style="left:66%">+50P<br><small>2주<\/small><\/span><span style="left:98%">+100P<br><small>3주<\/small><\/span><\/div><\/div>
         <div class="smenu">${[['raffle', '주간<br>래플', '주간 래플'], ['draw', '뽑기', '뽑기'], ['goal', '●', '목표'], ['guide', 'i', '스토어 안내']].map((x) => `<button ${x[0] === 'goal' ? 'data-toast="목표 상품은 상품 카드의 ♡로 정해요"' : `data-spage="${x[0]}"`}><span class="sq2">${x[1]}<\/span>${x[2]}<\/button>`).join('')}<\/div>
@@ -1941,9 +1978,20 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
   document.addEventListener('click', (e) => {
     const q = (s) => e.target.closest(s); let b;
     if ((b = q('[data-thm]'))) { setTheme(b.dataset.thm); return; }
-    if ((b = q('[data-sido]'))) { const k = b.dataset.sido; S.local = { sido: k, sgg: (RG[k][0] || [])[0] }; S.entered = false; render(true); return; }
-    if ((b = q('[data-sgg]'))) { S.local = { sido: S.local.sido, sgg: b.dataset.sgg }; S.entered = false; render(true); return; }
-    if ((b = q('[data-adopt]'))) { S.club = localClub(); S.localPick = S.club; S.entered = false;toast(`${S.club}${eul(S.club)} 내 연고 구단으로 정했어요`); go('clubperk'); return; }
+    if ((b = q('[data-sido]'))) { const k = b.dataset.sido; S.local = { sido: k, sgg: (RG[k][0] || [])[0] }; S.entered = false; S.perkGot = {}; render(true); return; }
+    if ((b = q('[data-sgg]'))) { S.local = { sido: S.local.sido, sgg: b.dataset.sgg }; S.entered = false; S.perkGot = {}; render(true); return; }
+    if ((b = q('[data-adopt]'))) { S.club = localClub(); S.localPick = S.club; S.entered = false; S.perkGot = {};toast(`${S.club}${eul(S.club)} 내 연고 구단으로 정했어요`); go('clubperk'); return; }
+    if ((b = q('[data-perk]'))) { const k = b.dataset.perk, P = passInfo(), need = { coupon: 1, md: 2, clinic: 4 }[k] || 0, ok = P.i >= need; S.perkGot = S.perkGot || {};
+      if (k === 'guide') { S.perkGot.guide = 1; render(true); perkGuide(myLocal()); return; }
+      if (k === 'card') { S.perkGot.card = 1; if (S.club === '없음') { go('localclub'); scrollTo2('.kcard'); } else { go('club'); scrollTo2('.pro'); } toast('나와 닮은 선수 카드를 받았어요 (시연)'); return; }
+      if (!ok) { go('kpass'); scrollTo2('.kptrack li:nth-child(' + (need + 1) + ')'); toast(`K리그 ${PASS_TIERS[need].k}가 되면 받을 수 있어요`); return; }
+      if (k === 'coupon') { S.perkGot.coupon = 1; go('coupon'); toast('홈경기 1회 할인권을 쿠폰함에 넣었어요 (시연)'); return; }
+      if (k === 'pass') { go('kpass'); return; }
+      if (k === 'md') { S.perkGot.md = 1; (S.fxSeen = S.fxSeen || {}).store = 1; go('store'); scrollTo2('.smd'); toast(`${S.club !== '없음' ? S.club : '연고 구단'} MD샵 할인권을 받았어요 (시연) · 입점하면 여기서 써요`); return; }
+      if (k === 'clinic') { S.perkGot.clinic = 1; go('kpass'); scrollTo2('.kptrack li', 1); toast('구단 코치 풋살 클리닉 신청권을 받았어요 (시연)'); return; } }
+    if ((b = q('[data-perkgo]'))) { document.getElementById('sheet').classList.remove('on'); go(b.dataset.perkgo); return; }
+    if ((b = q('[data-mdgo]'))) { scrollTo2('.smd'); return; }
+    if ((b = q('[data-mdalert]'))) { S.mdAlert = !S.mdAlert; const y = view().scrollTop; render(true); view().scrollTop = y; toast(S.mdAlert ? '구단 MD가 들어오면 플랩 알림으로 알려 드릴게요 (시연)' : '입점 알림을 껐어요'); return; }
     if ((b = q('[data-enter]'))) { if (!S.entered) { S.entered = true; toast('쿠폰 티켓 입장 완료 · K리그 패스 점수 적립'); render(true); } return; }
     if (e.target.id === 'sheet') { e.target.classList.remove('on'); return; }
     if ((b = q('[data-pick]'))) { S.club = b.dataset.pick; S.browse = null; document.getElementById('sheet').classList.remove('on'); render(true); return; }
@@ -1974,7 +2022,7 @@ html[data-theme=dark] .prof .avp{color:#1b3127}
     if ((b = q('[data-aitpl]'))) { S.aitpl = +b.dataset.aitpl; render(true); return; }
     if ((b = q('[data-tmpl]'))) { S.tmpl = +b.dataset.tmpl; render(true); return; }
     if ((b = q('[data-interest]'))) { S.interest = b.dataset.interest; render(true); return; }
-    if ((b = q('[data-preset]'))) { const p = PRESETS[+b.dataset.preset]; Object.assign(S, { name: p.name, club: p.club, type: p.type, lv: p.lv, browse: null, interest: null, applied: {}, formDone: {}, match: 'M1', joined: false, chat: [], tkIn: false, tkZone: null, tkLead: false, mtab: 'chat' }); S.stack = []; S.screen = 'home'; render(false); return; }
+    if ((b = q('[data-preset]'))) { const p = PRESETS[+b.dataset.preset]; S.perkGot = {}; Object.assign(S, { name: p.name, club: p.club, type: p.type, lv: p.lv, browse: null, interest: null, applied: {}, formDone: {}, match: 'M1', joined: false, chat: [], tkIn: false, tkZone: null, tkLead: false, mtab: 'chat' }); S.stack = []; S.screen = 'home'; render(false); return; }
     if ((b = q('[data-toast]'))) { toast(b.dataset.toast); return; }
     if ((b = q('[data-act]'))) {
       const a = b.dataset.act;
