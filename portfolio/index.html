@@ -29,6 +29,54 @@
   .links a.primary:hover { background:var(--acc); color:#fff; }
   footer { margin-top:40px; font-size:13px; color:var(--sub); }
   @media (max-width:520px) { main { padding-top:36px; } h1 { font-size:24px; } }
+
+  /* AI 작업 체계 */
+  details.sys { word-break:keep-all; margin:28px 0 0; border:1px solid var(--line); border-radius:12px; background:#fff; }
+  details.sys > summary { list-style:none; cursor:pointer; padding:18px 20px; display:grid; grid-template-columns:1fr auto; gap:4px 16px; align-items:center; }
+  details.sys > summary::-webkit-details-marker { display:none; }
+  .sys-k { grid-column:1; font-size:12px; font-weight:700; letter-spacing:0.08em; color:var(--acc); }
+  .sys-t { grid-column:1; font-size:18px; font-weight:700; letter-spacing:-0.01em; }
+  .sys-m { grid-column:1; font-size:13px; color:var(--sub); }
+  .sys-btn { grid-column:2; grid-row:1 / span 3; font-size:13px; font-weight:600; border:1px solid var(--ink); border-radius:999px; padding:6px 14px; white-space:nowrap; }
+  .sys-btn::after { content:" ▾"; }
+  details.sys[open] .sys-btn::after { content:" ▴"; }
+  details.sys[open] .sys-btn .o { display:none; } details.sys:not([open]) .sys-btn .c { display:none; }
+  details.sys > summary:hover .sys-btn { border-color:var(--acc); color:var(--acc); }
+  .sys-body { padding:4px 20px 22px; border-top:1px solid var(--line); }
+  .sys-body > p { font-size:15px; margin:16px 0 0; }
+  .sys-h { font-size:13px; font-weight:700; color:var(--sub); margin:22px 0 8px; }
+
+  .flow { display:grid; grid-template-columns:1fr 16px 1fr 16px 1fr 16px 1.35fr 16px 1fr; align-items:stretch; margin-top:18px; }
+  .nd { border:1.5px solid var(--ink); border-radius:10px; padding:10px 10px 12px; background:#fff; }
+  .nd.me { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .nd i { display:block; font-style:normal; font-size:11px; font-weight:700; letter-spacing:0.04em; color:var(--acc); }
+  .nd.me i { color:#c9c3ff; }
+  .nd b { display:block; font-size:14px; margin:2px 0 4px; letter-spacing:-0.01em; }
+  .nd span { display:block; font-size:12.5px; line-height:1.45; color:var(--sub); }
+  .nd.me span { color:#d9d7ea; }
+  .ar { display:flex; align-items:center; justify-content:center; color:var(--acc); font-weight:700; font-size:14px; }
+  .ar::before { content:"→"; }
+  .br { display:block; margin-top:6px; font-size:12px; line-height:1.4; border-radius:6px; padding:5px 7px; background:var(--tint); color:var(--ink); }
+  .br em { font-style:normal; font-weight:700; color:var(--acc); }
+  .loop { grid-row:2; grid-column:3 / 6; margin-top:6px; border:1.5px dashed var(--acc); border-top:none; border-radius:0 0 10px 10px; padding:6px 8px 5px; font-size:12px; color:var(--acc); text-align:center; font-weight:600; }
+  .base { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; padding-top:12px; border-top:1.5px dashed var(--line); }
+  .base > div { background:var(--tint); border-radius:10px; padding:10px 12px; }
+  .base i { display:block; font-style:normal; font-size:11px; font-weight:700; letter-spacing:0.04em; color:var(--acc); }
+  .base b { display:block; font-size:14px; margin:2px 0 4px; }
+  .base span { display:block; font-size:12.5px; line-height:1.5; color:var(--sub); }
+  .base-cap { grid-column:1 / -1; font-size:12px; color:var(--sub); margin:-4px 0 0; }
+  .sys-body ul { margin:0; padding-left:18px; font-size:14.5px; }
+  .sys-body ul li { margin:3px 0; }
+
+  @media (max-width:640px) {
+    details.sys > summary { grid-template-columns:1fr; }
+    .sys-btn { grid-column:1; grid-row:auto; justify-self:start; margin-top:8px; }
+    .flow { grid-template-columns:1fr; }
+    .flow > * { grid-column:1 !important; grid-row:auto !important; }
+    .ar { height:22px; } .ar::before { content:"↓"; }
+    .loop { border-radius:8px; border-top:1.5px dashed var(--acc); margin-top:6px; }
+    .base { grid-template-columns:1fr; }
+  }
 </style>
 </head>
 <body>
@@ -38,6 +86,55 @@
     <p class="who">고려대학교 교육학·통계학 이중전공 · K리그 축구산업 아카데미 26기 우수 수료생 · 스포츠 통계분석 학회 PAINS 부회장</p>
     <p class="lead">축구 기록을 비교할 수 있는 숫자로 만들고, 그 숫자를 사람들이 즐길 수 있는 콘텐츠로 바꾸는 작업을 모았습니다.</p>
   </header>
+
+  <details class="sys">
+    <summary>
+      <span class="sys-k">AI로 일하는 방식</span>
+      <span class="sys-t">AI 교차 검증 작업 체계</span>
+      <span class="sys-m">2026.09– · 개인 · 매일 사용 · 한 AI가 만든 결과를 다른 AI가 점검하고, 마지막 판단은 제가 원자료로 합니다</span>
+      <span class="sys-btn"><span class="o">구조 보기</span><span class="c">접기</span></span>
+    </summary>
+    <div class="sys-body">
+      <p>축구산업 아카데미 6주차 특강에서 들은, AI마다 역할을 나누라(주무와 감사)는 조언을 제 작업 환경에 옮겼습니다. 조사·분석·문서 작업을 하는 AI와 그 결과를 점검하는 AI를 나누고, 작업의 위험도에 따라 점검 강도를 다르게 둡니다.</p>
+
+      <div class="sys-h">흐름</div>
+      <div class="flow">
+        <div class="nd me" style="grid-column:1;grid-row:1"><i>요청</i><b>나</b><span>할 일과 기준을 정함</span></div>
+        <div class="ar" style="grid-column:2;grid-row:1"></div>
+        <div class="nd" style="grid-column:3;grid-row:1"><i>작업</i><b>Claude Code</b><span>조사·분석·문서·코드</span></div>
+        <div class="ar" style="grid-column:4;grid-row:1"></div>
+        <div class="nd" style="grid-column:5;grid-row:1"><i>자동 점검</i><b>Codex (ChatGPT)</b><span>수치·날짜가 든 답변은 끝날 때마다 사실 점검</span></div>
+        <div class="loop">↺ 문제가 있으면 Claude Code가 다시 고침</div>
+        <div class="ar" style="grid-column:6;grid-row:1"></div>
+        <div class="nd" style="grid-column:7;grid-row:1"><i>반론 점검</i><b>위험도 4단계</b>
+          <span class="br"><em>가벼운 작업</em> 자동 점검으로 마무리</span>
+          <span class="br"><em>제출·공개 문서</em> 반론 전담 에이전트가 공격, 판단이 갈리면 두 AI가 합의할 때까지 토론</span>
+        </div>
+        <div class="ar" style="grid-column:8;grid-row:1"></div>
+        <div class="nd me" style="grid-column:9;grid-row:1"><i>최종 판단</i><b>나</b><span>원자료로 확인하고 제출</span></div>
+      </div>
+
+      <div class="base">
+        <p class="base-cap">모든 단계 아래에서 돌아가는 것</p>
+        <div><i>기록·인계</i><b>노션 · 옵시디언 · GitHub</b><span>대화와 점검 결과는 노션에 자동 기록, 인계노트와 규칙은 옵시디언 볼트에 모아 GitHub 비공개 저장소로 백업. Claude와 Codex 어느 쪽에서 열어도 이어서 작업</span></div>
+        <div><i>업데이트</i><b>AI 소식 → 검토 → 적용</b><span>AI 소식은 세션마다 수집하고 3일에 한 번 검토해 필요한 것만 적용. 새 스킬·MCP는 연결된 구글 드라이브의 참고 자료부터 찾아 등록</span></div>
+      </div>
+
+      <div class="sys-h">운영하며 바꾼 것</div>
+      <ul>
+        <li>처음 점검 모델은 거짓 진술 2개를 심은 시험 답안을 6개 모델에 풀게 해 골랐고, 이후 비용을 보고 매 답변은 가벼운 모델, 제출 문서는 정밀 모델로 나눴습니다.</li>
+        <li>처음에는 논리 점검 모델과 판정 모델을 더한 3심 구조였습니다. 논리 점검은 응답한 20번 모두 지적이 없었고 기록 공유 문제로 이미 멈춰 있어, 11월에 Claude 쪽은 사실 점검과 반론 전담 에이전트만 남겼습니다.</li>
+      </ul>
+
+      <div class="sys-h">결과</div>
+      <ul>
+        <li>PAR 프로젝트: 점검 단계에서 단위 오류가 드러나 바로잡았습니다.</li>
+        <li>재정건전화 자료조사: 문서 정밀 점검이 찾은 13건을 원자료와 하나씩 대조해 반영했습니다.</li>
+      </ul>
+
+      <p class="role" style="margin-top:18px"><b>맡은 일</b>구조 설계, 역할·점검 기준과 위험도 규칙 작성, 운영 (구현은 AI와 함께)</p>
+    </div>
+  </details>
 
   <h2>K리그 축구산업 아카데미 26기</h2>
 
