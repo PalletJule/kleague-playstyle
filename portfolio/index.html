@@ -77,6 +77,21 @@
     .loop { border-radius:8px; border-top:1.5px dashed var(--acc); margin-top:6px; }
     .base { grid-template-columns:1fr; }
   }
+
+  /* 연결 지도 (옵시디언 그래프 뷰 스타일) */
+  .gv-wrap { position:relative; margin-top:10px; background:#1e1e24; border-radius:12px; overflow:hidden; }
+  #gv { display:block; width:100%; height:480px; touch-action:none; cursor:grab; }
+  #gv.drag { cursor:grabbing; }
+  .gv-legend { position:absolute; left:10px; top:10px; display:flex; flex-wrap:wrap; gap:6px; max-width:calc(100% - 20px); }
+  .gv-legend button { font:inherit; font-size:11.5px; color:#d8d6e6; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:999px; padding:3px 9px 3px 7px; cursor:pointer; }
+  .gv-legend button i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:0; }
+  .gv-legend button.on { background:rgba(255,255,255,0.18); border-color:rgba(255,255,255,0.4); color:#fff; }
+  .gv-info { margin-top:10px; border:1px solid var(--line); border-radius:10px; padding:12px 14px; min-height:74px; }
+  .gv-info b { font-size:15px; margin-right:8px; }
+  .gv-info .gv-ty { font-size:12px; color:var(--acc); font-weight:700; }
+  .gv-info p { margin:4px 0 0; font-size:14px; }
+  .gv-info .gv-nb { margin-top:6px; font-size:12.5px; color:var(--sub); }
+  @media (max-width:640px) { #gv { height:400px; } }
 </style>
 </head>
 <body>
@@ -97,7 +112,14 @@
     <div class="sys-body">
       <p>축구산업 아카데미 5주차 김도균 대표(와이즈라이온 · 유튜브 페이퍼로지)의 Claude AI 특강에서 들은, AI 계정마다 역할을 주무와 감사로 나누라는 조언을 제 작업 환경에 옮겼습니다. 조사·분석·문서 작업을 하는 AI와 그 결과를 점검하는 AI를 나누고, 작업의 위험도에 따라 점검 강도를 다르게 둡니다.</p>
 
-      <div class="sys-h">흐름</div>
+      <div class="sys-h">연결 지도 <span style="font-weight:500">· 점을 누르거나 끌어 보세요</span></div>
+      <div class="gv-wrap">
+        <canvas id="gv" aria-label="AI 작업 체계 연결 지도"></canvas>
+        <div class="gv-legend" id="gv-legend"></div>
+      </div>
+      <div class="gv-info" id="gv-info"><p>점을 누르면 무엇에 썼는지와 연결된 것이 보입니다. 위의 색 버튼을 누르면 같은 종류만 밝아집니다.</p></div>
+
+      <div class="sys-h">흐름 요약</div>
       <div class="flow">
         <div class="nd me" style="grid-column:1;grid-row:1"><i>요청</i><b>나</b><span>할 일과 기준을 정함</span></div>
         <div class="ar" style="grid-column:2;grid-row:1"></div>
@@ -209,5 +231,110 @@
 
   <footer>팀 프로젝트 자료는 개인정보 보호를 위해 다른 조원의 이름을 지웠고, 콘텐츠팀 성과보고 자료는 이름과 인물 이미지를 가리고 수치만 남겼습니다. 발표 덱 일부는 화면용으로 압축했습니다.</footer>
 </main>
+<script>
+(function(){
+  var T = {
+    core:{n:'중심',c:'#ecebf5'}, learn:{n:'배운 곳',c:'#f2c14e'}, hook:{n:'훅',c:'#ff8a65'},
+    skill:{n:'스킬',c:'#a88bfa'}, mcp:{n:'MCP·API',c:'#4fd1c5'}, script:{n:'스크립트',c:'#9aa3ad'},
+    store:{n:'기록',c:'#63b3ed'}, proj:{n:'결과물',c:'#f687b3'}
+  };
+  var N = [
+    ['me','나','core','할 일과 기준을 정하고, 마지막에 원자료로 판단합니다.'],
+    ['cc','Claude Code','core','조사·분석·문서·코드 작업을 맡습니다.'],
+    ['cx','Codex (ChatGPT)','core','수치·날짜가 든 답변의 사실을 점검하고, 작업을 교대로 맡기도 합니다.'],
+    ['fr','반론 에이전트','core','제출·공개 문서를 위험도 4단계 기준으로 공격해 과장과 빠진 것을 찾습니다.'],
+    ['notion','노션','store','대화와 점검 결과가 자동으로 쌓이고, 강의 필기를 둡니다.'],
+    ['obs','옵시디언 볼트','store','인계노트·규칙·점검 기록을 노트끼리 연결해 둡니다.'],
+    ['gh','GitHub','store','볼트를 비공개 저장소로 백업하고, 이 포트폴리오 사이트를 배포합니다.'],
+    ['L1','Claude AI 특강','learn','축구산업 아카데미 5주차, 김도균 대표. AI 계정 역할 분리(주무·감사), 노션을 세컨 브레인으로, 좋아하는 문장 모으기.'],
+    ['L2','MCP 수업','learn','Claude에 외부 서비스를 연결하는 MCP 실습. 이후 MCP 서버 10개를 등록했습니다.'],
+    ['L3','회의 강의','learn','축구산업 아카데미 10주차, 이상기 PLCO 대표. 회의 전·중·후 원칙을 회의록 스킬로 만들었습니다.'],
+    ['h1','답변 점검 훅','hook','답변이 끝날 때 실행됩니다. 수치·날짜가 든 답은 Codex가 점검하고, 결과를 노션과 볼트에 기록합니다.'],
+    ['h2','인계노트 훅','hook','세션을 열 때 인계노트 목록을 불러와 이어서 작업합니다.'],
+    ['h3','AI 소식 훅','hook','세션마다 AI 소식을 모으고, 3일에 한 번 검토해 필요한 것만 적용합니다.'],
+    ['h4','오늘의 글귀 훅','hook','세션을 열 때 문장 하나를 추천해 노션에 모읍니다.'],
+    ['h5','새 소식 알림 훅','hook','청년 주거·학비 정책과 자격증 일정의 새 글만 골라 알립니다.'],
+    ['h6','업데이트 확인 훅','hook','Claude Code 새 버전을 알리고, 승인한 뒤에만 업데이트합니다.'],
+    ['s1','합의 토론','script','판단이 갈리면 Claude Code와 Codex가 합의할 때까지 토론합니다.'],
+    ['s2','모델 벤치마크','script','거짓 진술 2개를 심은 답안으로 6개 모델을 비교해 점검 모델을 골랐습니다.'],
+    ['s3','자동 백업','script','1시간마다 볼트의 바뀐 부분을 GitHub에 백업합니다.'],
+    ['s4','예약 수집','script','정해진 시각에 K리그 승강 플레이오프 기록을 받도록 예약했습니다.'],
+    ['k1','녹음 전사','skill','강의·회의 녹음을 로컬 음성 인식으로 받아 적고, 다시 들을 구간을 표시합니다.'],
+    ['k2','회의록','skill','회의 강의 내용을 양식으로 만든 스킬. 회의록·안건·공유문을 씁니다.'],
+    ['k3','노션 동기화','skill','노션 필기를 로컬로 가져오고, 정리본을 노션에 올립니다.'],
+    ['k4','인계노트','skill','작업이 끝날 때 상태·한 일·다음 할 일을 기록합니다.'],
+    ['k5','시험 대비','skill','족보 원문 중심으로 통계 과목 문제를 풉니다.'],
+    ['k6','발표 PPT 마감','skill','의미 단위 줄바꿈, 수치 강조, 표·그래프 근거를 검수합니다.'],
+    ['k7','문서 스킬','skill','PDF·PPTX·DOCX·XLSX 파일을 읽고 만듭니다.'],
+    ['m1','Notion MCP','mcp','노션 페이지를 읽고 씁니다.'],
+    ['m2','Obsidian MCP','mcp','볼트 노트를 검색하고 씁니다. Claude Code와 Codex가 함께 씁니다.'],
+    ['m3','Google Drive','mcp','저장해 둔 AI 활용 팁을 찾아 새 스킬에 반영하고, 드라이브에 올린 개요서(.docx)를 읽고 고쳤습니다.'],
+    ['m4','Google Docs','mcp','팀 회의록 문서의 탭에 회의 요약을 덧붙였습니다.'],
+    ['m5','Canva','mcp','수업 발표 자료 디자인을 편집했습니다.'],
+    ['m6','Chrome DevTools','mcp','만든 웹 화면을 열어 확인하고 캡처합니다.'],
+    ['m7','CapCut','mcp','축구 유튜브 영상의 편집 초안을 만들었습니다.'],
+    ['m8','OpenDART','mcp','금융감독원 전자공시에서 구단 재무 자료를 모았습니다.'],
+    ['p1','재정건전화 개요서','proj','정밀 점검이 찾은 13건을 원자료와 대조해 반영했습니다.'],
+    ['p2','PAR 프로젝트','proj','점검 단계에서 단위 오류가 드러나 바로잡았습니다.'],
+    ['p3','First Touch','proj','K리그 × 플랩 협업안과 시안 사이트.'],
+    ['p4','강의노트·포트폴리오','proj','15주 강의를 녹음 전사와 필기 대조로 정리했습니다.'],
+    ['p5','축구 유튜브 영상','proj','그림·내레이션·자막을 CapCut 초안으로 조립했습니다.']
+  ];
+  var E = 'me-cc me-cx me-fr cc-cx cc-fr L1-me L1-cc L1-cx L1-notion L1-h4 L2-cc L2-m1 L2-m2 L2-m3 L2-m5 L2-m6 L2-m7 L3-k2 h1-cc h1-cx h1-notion h1-obs h2-cc h2-obs h3-cc h3-notion h4-notion h5-cc h6-cc s1-cc s1-cx s2-cx s3-obs s3-gh s4-cc k1-cc k1-p4 k2-cc k2-k1 k3-notion k3-p4 k4-obs k4-cc k5-cc k6-p2 k6-cc k7-cc m1-notion m1-cc m2-obs m2-cc m2-cx m3-cc m4-p3 m4-cc m5-cc m6-cc m6-p3 m7-p5 m7-cc m8-p1 m3-p1 m8-cc p1-cx p1-cc p2-fr p3-cc p3-gh p4-notion p5-cc gh-cc'.split(' ').map(function(s){return s.split('-');});
+
+  var cv = document.getElementById('gv'); if(!cv) return;
+  var ctx = cv.getContext('2d'), info = document.getElementById('gv-info'), leg = document.getElementById('gv-legend'); var info0 = info.innerHTML;
+  var idx = {}, nodes = N.map(function(a,i){ idx[a[0]]=i; return {id:a[0],l:a[1],t:a[2],d:a[3],nb:[],x:0,y:0,vx:0,vy:0}; });
+  var links = E.map(function(e){ var s=nodes[idx[e[0]]], t=nodes[idx[e[1]]]; s.nb.push(t); t.nb.push(s); return [s,t]; });
+  nodes.forEach(function(n,i){ var a=i*2.399, r=30+8*Math.sqrt(i); n.x=Math.cos(a)*r; n.y=Math.sin(a)*r; n.r=3+Math.sqrt(n.nb.length)*2.1; if(n.t==='core') n.r+=3; });
+
+  var W=0,H=0,dpr=1, sc=1, ox=0, oy=0, alpha=1, hover=null, sel=null, drag=null, typeOn=null, started=false;
+  function resize(){ var r=cv.getBoundingClientRect(); if(!r.width) return false; dpr=window.devicePixelRatio||1; W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; return true; }
+  function tick(){
+    var i,j,a,b,dx,dy,d2,f;
+    for(i=0;i<nodes.length;i++){ a=nodes[i];
+      for(j=i+1;j<nodes.length;j++){ b=nodes[j]; dx=a.x-b.x; dy=a.y-b.y; d2=dx*dx+dy*dy+0.01; if(d2>90000) continue; f=1300/d2*alpha; a.vx+=dx*f; a.vy+=dy*f; b.vx-=dx*f; b.vy-=dy*f; } }
+    links.forEach(function(l){ a=l[0]; b=l[1]; dx=b.x-a.x; dy=b.y-a.y; var d=Math.sqrt(dx*dx+dy*dy)||1; f=(d-56)*0.035*alpha/d; a.vx+=dx*f; a.vy+=dy*f; b.vx-=dx*f; b.vy-=dy*f; });
+    nodes.forEach(function(n){ n.vx-=n.x*0.012*alpha; n.vy-=n.y*0.012*alpha; if(n===drag) { n.vx=n.vy=0; return; } n.vx*=0.82; n.vy*=0.82; n.x+=n.vx; n.y+=n.vy; });
+    alpha=Math.max(alpha*0.992,0.02);
+  }
+  function fit(){
+    var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; nodes.forEach(function(n){ x0=Math.min(x0,n.x); x1=Math.max(x1,n.x); y0=Math.min(y0,n.y); y1=Math.max(y1,n.y); });
+    var pad=46, top=W<520?84:60, s=Math.min((W-2*pad)/((x1-x0)||1),(H-pad-top)/((y1-y0)||1),2.2);
+    var tx=W/2-(x0+x1)/2*s, ty=top+(H-pad-top)/2-(y0+y1)/2*s;
+    if(drag) return; sc+=(s-sc)*0.15; ox+=(tx-ox)*0.15; oy+=(ty-oy)*0.15;
+  }
+  function lit(n){ var f=hover||sel; if(typeOn) return n.t===typeOn; if(!f) return true; return n===f || f.nb.indexOf(n)>=0; }
+  function draw(){
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    var f=hover||sel;
+    links.forEach(function(l){ var on = typeOn ? (l[0].t===typeOn||l[1].t===typeOn) : (!f || l[0]===f || l[1]===f);
+      ctx.strokeStyle = on ? (f&&!typeOn ? 'rgba(168,139,250,0.85)' : 'rgba(200,198,215,0.35)') : 'rgba(200,198,215,0.07)';
+      ctx.lineWidth = on && f && !typeOn ? 1.4 : 0.8;
+      ctx.beginPath(); ctx.moveTo(l[0].x*sc+ox,l[0].y*sc+oy); ctx.lineTo(l[1].x*sc+ox,l[1].y*sc+oy); ctx.stroke(); });
+    nodes.forEach(function(n){ var on=lit(n), x=n.x*sc+ox, y=n.y*sc+oy;
+      ctx.globalAlpha = on?1:0.18; ctx.fillStyle=T[n.t].c; ctx.beginPath(); ctx.arc(x,y,n.r,0,6.2832); ctx.fill();
+      if(n===f){ ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); }
+      var big = n.t==='core'||n.t==='store'||n.t==='learn'||n.t==='proj';
+      if(on || big){ ctx.globalAlpha = on?(n===f?1:((!f&&!typeOn&&!big)?0.5:0.85)):0.25; ctx.fillStyle='#e9e8f2'; ctx.font=(n===f?'700 ':'')+(big?'12px':'11px')+' Pretendard, sans-serif'; ctx.textAlign='center'; ctx.fillText(n.l,x,y+n.r+12); }
+      ctx.globalAlpha=1; });
+  }
+  function loop(){ if(alpha>0.021||drag) { tick(); } fit(); draw(); requestAnimationFrame(loop); }
+  function pt(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left-ox)/sc, y:(e.clientY-r.top-oy)/sc}; }
+  function hit(p){ var best=null, bd=1e9; nodes.forEach(function(n){ var dx=n.x-p.x, dy=n.y-p.y, d=dx*dx+dy*dy, rr=(n.r+8)/sc; if(d<rr*rr && d<bd){bd=d;best=n;} }); return best; }
+  function show(n){ sel=n; typeOn=null; [].forEach.call(leg.children,function(b){b.classList.remove('on');});
+    info.innerHTML='<b>'+n.l+'</b><span class="gv-ty">'+T[n.t].n+'</span><p>'+n.d+'</p><div class="gv-nb">연결: '+n.nb.map(function(m){return m.l;}).join(' · ')+'</div>'; }
+  var down=null;
+  cv.addEventListener('pointerdown',function(e){ var p=pt(e), n=hit(p); down={x:e.clientX,y:e.clientY,n:n}; if(n){ drag=n; cv.classList.add('drag'); cv.setPointerCapture(e.pointerId); } });
+  cv.addEventListener('pointermove',function(e){ var p=pt(e); if(drag){ drag.x=p.x; drag.y=p.y; alpha=Math.max(alpha,0.3); } else if(e.pointerType==='mouse'){ hover=hit(p); } });
+  cv.addEventListener('pointerup',function(e){ if(down && Math.abs(e.clientX-down.x)+Math.abs(e.clientY-down.y)<6){ var n=hit(pt(e)); if(n) show(n); else if(!typeOn){ sel=null; info.innerHTML=info0; } } drag=null; down=null; cv.classList.remove('drag'); });
+  cv.addEventListener('pointerleave',function(){ hover=null; });
+  Object.keys(T).forEach(function(k){ var b=document.createElement('button'); b.type='button'; b.innerHTML='<i style="background:'+T[k].c+'"></i>'+T[k].n;
+    b.onclick=function(){ var on=typeOn!==k; [].forEach.call(leg.children,function(x){x.classList.remove('on');}); typeOn=on?k:null; if(on){ b.classList.add('on'); } sel=null; }; leg.appendChild(b); });
+  function start(){ if(started){ resize(); return; } if(!resize()) return; started=true; for(var i=0;i<260;i++) tick(); alpha=0.15; loop(); }
+  var det=cv.closest('details'); if(det){ det.addEventListener('toggle',function(){ if(det.open) start(); }); if(det.open) start(); } else start();
+  window.addEventListener('resize',function(){ if(started) resize(); });
+})();
+</script>
 </body>
 </html>
