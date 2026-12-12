@@ -79,8 +79,8 @@
   }
 
   /* 연결 지도 (옵시디언 그래프 뷰 스타일) */
-  .gv-wrap { position:relative; margin-top:10px; background:#1e1e24; border-radius:12px; overflow:hidden; }
-  #gv { display:block; width:100%; height:480px; touch-action:none; cursor:grab; }
+  .gv-wrap { position:relative; width:min(1180px, calc(100vw - 24px)); left:50%; transform:translateX(-50%); margin-top:10px; background:#1e1e24; border-radius:12px; overflow:hidden; }
+  #gv { display:block; width:100%; height:620px; touch-action:none; cursor:grab; }
   #gv.drag { cursor:grabbing; }
   .gv-legend { position:absolute; left:10px; top:10px; display:flex; flex-wrap:wrap; gap:6px; max-width:calc(100% - 20px); }
   .gv-legend button { font:inherit; font-size:11.5px; color:#d8d6e6; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:999px; padding:3px 9px 3px 7px; cursor:pointer; }
@@ -91,7 +91,7 @@
   .gv-info .gv-ty { font-size:12px; color:var(--acc); font-weight:700; }
   .gv-info p { margin:4px 0 0; font-size:14px; }
   .gv-info .gv-nb { margin-top:6px; font-size:12.5px; color:var(--sub); }
-  @media (max-width:640px) { #gv { height:400px; } }
+  @media (max-width:640px) { #gv { height:520px; } }
 </style>
 </head>
 <body>
@@ -236,7 +236,7 @@
   var T = {
     core:{n:'중심',c:'#ecebf5'}, learn:{n:'배운 곳',c:'#f2c14e'}, hook:{n:'훅',c:'#ff8a65'},
     skill:{n:'스킬',c:'#a88bfa'}, mcp:{n:'MCP·API',c:'#4fd1c5'}, script:{n:'스크립트',c:'#9aa3ad'},
-    store:{n:'기록',c:'#63b3ed'}, proj:{n:'결과물',c:'#f687b3'}
+    store:{n:'기록',c:'#63b3ed'}, ana:{n:'분석 도구',c:'#68d391'}, proj:{n:'결과물',c:'#f687b3'}
   };
   var N = [
     ['me','나','core','할 일과 기준을 정하고, 마지막에 원자료로 판단합니다.'],
@@ -274,13 +274,23 @@
     ['m6','Chrome DevTools','mcp','만든 웹 화면을 열어 확인하고 캡처합니다.'],
     ['m7','CapCut','mcp','축구 유튜브 영상의 편집 초안을 만들었습니다.'],
     ['m8','OpenDART','mcp','금융감독원 전자공시에서 구단 재무 자료를 모았습니다.'],
+    ['a1','Python','ana','pandas·numpy로 데이터 수집·전처리·분석 전반을 합니다. 축구 데이터 프로젝트와 공시 자료 정리에 썼습니다.'],
+    ['a2','R','ana','통계 분석과 시각화에 씁니다(PAINS 팀 프로젝트).'],
+    ['a3','scikit-learn','ana','PCA·군집분석으로 2024 K리그1 팀 성향을 나눴습니다.'],
+    ['a4','XGBoost','ana','A매치 결과·FIFA 랭킹·Elo로 월드컵 승무패 예측 모델을 만들었습니다.'],
+    ['a5','SciPy','ana','통계 검정으로 재정건전화 제도 시행 전후 차이와 연봉-승점 관계를 확인했습니다.'],
+    ['a6','PyTorch','ana','확률최적화 수업 실습(Adam·EMA 등 최적화 알고리즘)에 썼습니다.'],
+    ['a7','DuckDB (SQL)','ana','2024 K리그 468경기 분석을 SQL로 옮겨 82개 항목을 대조했습니다.'],
+    ['a8','StatsBomb 360','ana','유로 2024 이벤트·위치 데이터로 팀 탈압박 지표를 만들었습니다.'],
+    ['p6','PAINS 분석 프로젝트','proj','탈압박 지표, 좌익·우익 축구, 월드컵 예측, JFA 리포트, 2024 K리그 분석.'],
+    ['p7','통계 수업','proj','수리통계·확률최적화·통계적 기계학습 과목의 실습과 시험 대비.'],
     ['p1','재정건전화 개요서','proj','정밀 점검이 찾은 13건을 원자료와 대조해 반영했습니다.'],
     ['p2','PAR 프로젝트','proj','점검 단계에서 단위 오류가 드러나 바로잡았습니다.'],
     ['p3','First Touch','proj','K리그 × 플랩 협업안과 시안 사이트.'],
     ['p4','강의노트·포트폴리오','proj','15주 강의를 녹음 전사와 필기 대조로 정리했습니다.'],
     ['p5','축구 유튜브 영상','proj','그림·내레이션·자막을 CapCut 초안으로 조립했습니다.']
   ];
-  var E = 'me-cc me-cx me-fr cc-cx cc-fr L1-me L1-cc L1-cx L1-notion L1-h4 L2-cc L2-m1 L2-m2 L2-m3 L2-m5 L2-m6 L2-m7 L3-k2 h1-cc h1-cx h1-notion h1-obs h2-cc h2-obs h3-cc h3-notion h4-notion h5-cc h6-cc s1-cc s1-cx s2-cx s3-obs s3-gh s4-cc k1-cc k1-p4 k2-cc k2-k1 k3-notion k3-p4 k4-obs k4-cc k5-cc k6-p2 k6-cc k7-cc m1-notion m1-cc m2-obs m2-cc m2-cx m3-cc m4-p3 m4-cc m5-cc m6-cc m6-p3 m7-p5 m7-cc m8-p1 m3-p1 m8-cc p1-cx p1-cc p2-fr p3-cc p3-gh p4-notion p5-cc gh-cc'.split(' ').map(function(s){return s.split('-');});
+  var E = 'me-cc me-cx me-fr cc-cx cc-fr L1-me L1-cc L1-cx L1-notion L1-h4 L2-cc L2-m1 L2-m2 L2-m3 L2-m5 L2-m6 L2-m7 L3-k2 h1-cc h1-cx h1-notion h1-obs h2-cc h2-obs h3-cc h3-notion h4-notion h5-cc h6-cc s1-cc s1-cx s2-cx s3-obs s3-gh s4-cc k1-cc k1-p4 k2-cc k2-k1 k3-notion k3-p4 k4-obs k4-cc k5-cc k6-p2 k6-cc k7-cc m1-notion m1-cc m2-obs m2-cc m2-cx m3-cc m4-p3 m4-cc m5-cc m6-cc m6-p3 m7-p5 m7-cc m8-p1 m3-p1 m8-cc p1-cx p1-cc p2-fr p3-cc p3-gh p4-notion p5-cc gh-cc a1-cc a1-p1 a1-p2 a1-p6 a1-a3 a1-a4 a1-a5 a1-a7 a2-p6 a3-p6 a4-p6 a5-p1 a6-p7 a6-a1 a7-p6 a8-p6 k5-p7 p6-cc'.split(' ').map(function(s){return s.split('-');});
 
   var cv = document.getElementById('gv'); if(!cv) return;
   var ctx = cv.getContext('2d'), info = document.getElementById('gv-info'), leg = document.getElementById('gv-legend'); var info0 = info.innerHTML;
@@ -288,21 +298,21 @@
   var links = E.map(function(e){ var s=nodes[idx[e[0]]], t=nodes[idx[e[1]]]; s.nb.push(t); t.nb.push(s); return [s,t]; });
   nodes.forEach(function(n,i){ var a=i*2.399, r=30+8*Math.sqrt(i); n.x=Math.cos(a)*r; n.y=Math.sin(a)*r; n.r=3+Math.sqrt(n.nb.length)*2.1; if(n.t==='core') n.r+=3; });
 
-  var W=0,H=0,dpr=1, sc=1, ox=0, oy=0, alpha=1, hover=null, sel=null, drag=null, typeOn=null, started=false;
+  var W=0,H=0,dpr=1, sc=1, sy=1, ox=0, oy=0, alpha=1, hover=null, sel=null, drag=null, typeOn=null, started=false;
   function resize(){ var r=cv.getBoundingClientRect(); if(!r.width) return false; dpr=window.devicePixelRatio||1; W=r.width; H=r.height; cv.width=W*dpr; cv.height=H*dpr; return true; }
   function tick(){
     var i,j,a,b,dx,dy,d2,f;
     for(i=0;i<nodes.length;i++){ a=nodes[i];
       for(j=i+1;j<nodes.length;j++){ b=nodes[j]; dx=a.x-b.x; dy=a.y-b.y; d2=dx*dx+dy*dy+0.01; if(d2>90000) continue; f=1300/d2*alpha; a.vx+=dx*f; a.vy+=dy*f; b.vx-=dx*f; b.vy-=dy*f; } }
     links.forEach(function(l){ a=l[0]; b=l[1]; dx=b.x-a.x; dy=b.y-a.y; var d=Math.sqrt(dx*dx+dy*dy)||1; f=(d-56)*0.035*alpha/d; a.vx+=dx*f; a.vy+=dy*f; b.vx-=dx*f; b.vy-=dy*f; });
-    nodes.forEach(function(n){ n.vx-=n.x*0.012*alpha; n.vy-=n.y*0.012*alpha; if(n===drag) { n.vx=n.vy=0; return; } n.vx*=0.82; n.vy*=0.82; n.x+=n.vx; n.y+=n.vy; });
+    nodes.forEach(function(n){ n.vx-=n.x*0.005*alpha; n.vy-=n.y*0.016*alpha; if(n===drag) { n.vx=n.vy=0; return; } n.vx*=0.82; n.vy*=0.82; n.x+=n.vx; n.y+=n.vy; });
     alpha=Math.max(alpha*0.992,0.02);
   }
   function fit(){
     var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9; nodes.forEach(function(n){ x0=Math.min(x0,n.x); x1=Math.max(x1,n.x); y0=Math.min(y0,n.y); y1=Math.max(y1,n.y); });
-    var pad=46, top=W<520?84:60, s=Math.min((W-2*pad)/((x1-x0)||1),(H-pad-top)/((y1-y0)||1),2.2);
-    var tx=W/2-(x0+x1)/2*s, ty=top+(H-pad-top)/2-(y0+y1)/2*s;
-    if(drag) return; sc+=(s-sc)*0.15; ox+=(tx-ox)*0.15; oy+=(ty-oy)*0.15;
+    var pad=W<520?40:70, top=W<520?84:60, s=Math.min((W-2*pad)/((x1-x0)||1),3.2), s2=Math.min((H-pad-top)/((y1-y0)||1),2.4);
+    var tx=W/2-(x0+x1)/2*s, ty=top+(H-pad-top)/2-(y0+y1)/2*s2;
+    if(drag) return; sc+=(s-sc)*0.15; sy+=(s2-sy)*0.15; ox+=(tx-ox)*0.15; oy+=(ty-oy)*0.15;
   }
   function lit(n){ var f=hover||sel; if(typeOn) return n.t===typeOn; if(!f) return true; return n===f || f.nb.indexOf(n)>=0; }
   function draw(){
@@ -311,17 +321,17 @@
     links.forEach(function(l){ var on = typeOn ? (l[0].t===typeOn||l[1].t===typeOn) : (!f || l[0]===f || l[1]===f);
       ctx.strokeStyle = on ? (f&&!typeOn ? 'rgba(168,139,250,0.85)' : 'rgba(200,198,215,0.35)') : 'rgba(200,198,215,0.07)';
       ctx.lineWidth = on && f && !typeOn ? 1.4 : 0.8;
-      ctx.beginPath(); ctx.moveTo(l[0].x*sc+ox,l[0].y*sc+oy); ctx.lineTo(l[1].x*sc+ox,l[1].y*sc+oy); ctx.stroke(); });
-    nodes.forEach(function(n){ var on=lit(n), x=n.x*sc+ox, y=n.y*sc+oy;
+      ctx.beginPath(); ctx.moveTo(l[0].x*sc+ox,l[0].y*sy+oy); ctx.lineTo(l[1].x*sc+ox,l[1].y*sy+oy); ctx.stroke(); });
+    nodes.forEach(function(n){ var on=lit(n), x=n.x*sc+ox, y=n.y*sy+oy;
       ctx.globalAlpha = on?1:0.18; ctx.fillStyle=T[n.t].c; ctx.beginPath(); ctx.arc(x,y,n.r,0,6.2832); ctx.fill();
       if(n===f){ ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke(); }
       var big = n.t==='core'||n.t==='store'||n.t==='learn'||n.t==='proj';
-      if(on || big){ ctx.globalAlpha = on?(n===f?1:((!f&&!typeOn&&!big)?0.5:0.85)):0.25; ctx.fillStyle='#e9e8f2'; ctx.font=(n===f?'700 ':'')+(big?'12px':'11px')+' Pretendard, sans-serif'; ctx.textAlign='center'; ctx.fillText(n.l,x,y+n.r+12); }
+      if(on || big){ ctx.globalAlpha = on?(n===f?1:((!f&&!typeOn&&!big)?0.5:0.85)):0.25; ctx.fillStyle='#e9e8f2'; ctx.font=(n===f?'700 ':'')+(big?'13.5px':'12px')+' Pretendard, sans-serif'; ctx.textAlign='center'; ctx.fillText(n.l,x,y+n.r+12); }
       ctx.globalAlpha=1; });
   }
   function loop(){ if(alpha>0.021||drag) { tick(); } fit(); draw(); requestAnimationFrame(loop); }
-  function pt(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left-ox)/sc, y:(e.clientY-r.top-oy)/sc}; }
-  function hit(p){ var best=null, bd=1e9; nodes.forEach(function(n){ var dx=n.x-p.x, dy=n.y-p.y, d=dx*dx+dy*dy, rr=(n.r+8)/sc; if(d<rr*rr && d<bd){bd=d;best=n;} }); return best; }
+  function pt(e){ var r=cv.getBoundingClientRect(); return {x:(e.clientX-r.left-ox)/sc, y:(e.clientY-r.top-oy)/sy}; }
+  function hit(p){ var best=null, bd=1e9; nodes.forEach(function(n){ var dx=(n.x-p.x)*sc, dy=(n.y-p.y)*sy, d=dx*dx+dy*dy, rr=n.r+8; if(d<rr*rr && d<bd){bd=d;best=n;} }); return best; }
   function show(n){ sel=n; typeOn=null; [].forEach.call(leg.children,function(b){b.classList.remove('on');});
     info.innerHTML='<b>'+n.l+'</b><span class="gv-ty">'+T[n.t].n+'</span><p>'+n.d+'</p><div class="gv-nb">연결: '+n.nb.map(function(m){return m.l;}).join(' · ')+'</div>'; }
   var down=null;
